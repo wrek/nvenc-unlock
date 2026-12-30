@@ -14,9 +14,15 @@ $DriverFolder   = '610.62'
 $ExpectedVer    = '32.0.16.1062'
 $DllName        = 'nvEncodeAPI64.dll'
 $SystemDll      = "C:\Windows\System32\$DllName"
-$FfmpegBin      = 'C:\Users\rookdesk\desk-work\ffmpeg\bin'
+# Paths derive from the current user's profile, so the script works
+# on any machine: ffmpeg and the work folder live under
+# %USERPROFILE%\desk-work by default. Override $FfmpegBin or
+# $WorkDir here (or set NVENC_FFMPEG_BIN / NVENC_WORK_DIR in the
+# environment) if yours live somewhere else.
+$DeskWork       = Join-Path $env:USERPROFILE 'desk-work'
+$FfmpegBin      = if ($env:NVENC_FFMPEG_BIN) { $env:NVENC_FFMPEG_BIN } else { Join-Path $DeskWork 'ffmpeg\bin' }
 $Ffmpeg         = Join-Path $FfmpegBin 'ffmpeg.exe'
-$WorkDir        = 'C:\Users\rookdesk\desk-work\nvenc-unlock'
+$WorkDir        = if ($env:NVENC_WORK_DIR) { $env:NVENC_WORK_DIR } else { Join-Path $DeskWork 'nvenc-unlock' }
 $BackupDir      = Join-Path $WorkDir 'backup'
 $PatchUrl       = "https://raw.githubusercontent.com/keylase/nvidia-patch/master/win/win10_x64/$DriverFolder/nvencodeapi64.1337"
 $PatchFile      = Join-Path $WorkDir "nvencodeapi64-$DriverFolder.1337"

@@ -32,7 +32,7 @@ The stock consumer cap on this driver was 12 concurrent sessions. After the patc
 powershell -ExecutionPolicy Bypass -File .\nvenc-unlock-610.62.ps1
 ```
 
-Paths in the script (ffmpeg location, work directory) are set for the machine it was built on; adjust the variables at the top for yours.
+Paths in the script derive from your own user profile: ffmpeg and the work directory default to `desk-work\ffmpeg\bin` and `desk-work\nvenc-unlock` under `%USERPROFILE%`. Override the variables at the top of the script, or set `NVENC_FFMPEG_BIN` / `NVENC_WORK_DIR`, if yours live somewhere else.
 
 ## Rollback
 
